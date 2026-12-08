@@ -65,7 +65,7 @@ Nada avança sozinho. Voltar restaura exatamente o passo anterior.
 ## Requisitos
 
 - Claude Code
-- Node.js 18+ e npm (para as Etapas 2 a 6)
+- Node.js 18+ (para as Etapas 2 a 6). Se não estiver instalado, a skill oferece baixar uma cópia portátil, sem instalar nada no sistema.
 
 ## Estrutura
 
@@ -129,4 +129,4 @@ Ground rules: nothing advances on a timer (click, `→`, `Space` and `PageDown` 
 templates or walls of text, every piece of your content is kept, and the output is
 portable.
 
-Requirements: Claude Code, Node.js 18+ and npm. License: MIT.
+Requirements: Claude Code and Node.js 18+ (if Node is missing, the skill offers to download a portable copy). License: MIT.

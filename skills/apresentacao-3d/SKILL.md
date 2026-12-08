@@ -72,16 +72,28 @@ feito agora seria jogado fora.
 
 1. Confirme a pasta do projeto. Se não for óbvia, pergunte. O padrão é uma pasta nova com
    o nome do tema em kebab-case.
-2. Copie o template de `assets/template/` desta skill para a pasta do projeto e rode
+2. **Garanta o Node.js.** O usuário pode não saber o que é Node, então resolva sem exigir
+   que ele instale nada à mão:
+   - Procure primeiro no PATH (`node -v`) e depois em `~/.local/node/bin/node`, onde uma
+     sessão anterior pode ter deixado uma cópia portátil. Achou a versão 18 ou mais nova?
+     Use essa.
+   - Não achou? Explique em uma frase que o projeto precisa do Node para rodar. Ofereça
+     baixar a versão LTS oficial de `https://nodejs.org/dist/` (o pacote do sistema e do
+     processador da máquina) e extraí-la em `~/.local/node`, sem instalar nada no sistema e
+     sem senha de administrador. Baixe **só com o sim do usuário**. A alternativa é ele
+     instalar pelo nodejs.org e avisar.
+   - Se o Node estiver em `~/.local/node`, ponha `~/.local/node/bin` no início do PATH de
+     cada comando, e em `.claude/launch.json`, se criar um, use o caminho completo do `node`.
+3. Copie o template de `assets/template/` desta skill para a pasta do projeto e rode
    `npm install`. Leia `references/arquitetura.md` para entender o palco, o deck (a máquina
    de estados com timeline mestre) e o contrato de cada capítulo.
-3. Salve o roteiro aprovado em `ROTEIRO.md` na raiz do projeto, com o bloco Status.
-4. Adapte a paleta, as fontes e a cena 3D da abertura à estética do briefing. O template é
+4. Salve o roteiro aprovado em `ROTEIRO.md` na raiz do projeto, com o bloco Status.
+5. Adapte a paleta, as fontes e a cena 3D da abertura à estética do briefing. O template é
    ponto de partida, não o resultado: troque a forma, as cores e a luz para combinar com o
    tema.
-5. Rode `npm run dev` em segundo plano e verifique você mesmo, se tiver um navegador à
+6. Rode `npm run dev` em segundo plano e verifique você mesmo, se tiver um navegador à
    mão: sem erros no console, e avançar e voltar todos os passos retorna ao estado exato.
-6. Portão: passe ao usuário a URL do `localhost` e o que testar (clique, setas, espaço,
+7. Portão: passe ao usuário a URL do `localhost` e o que testar (clique, setas, espaço,
    voltar).
 
 ### Etapa 3: Assets visuais (opcional)
