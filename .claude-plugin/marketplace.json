@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Plugin para criar apresentações web 3D cinematográficas com Claude Code.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "apresentacao-3d",
       "source": "./",
       "description": "Apresentações web 3D cinematográficas (Vite + Three.js + GSAP) em 6 etapas, com entrega em um único index.html.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "productivity",
       "keywords": ["apresentacao", "threejs", "gsap", "slides"]
     }
