@@ -1,6 +1,6 @@
 {
   "name": "apresentacao-3d",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Apresentações web 3D cinematográficas e interativas (Vite + Three.js + GSAP), do briefing ao index.html único que abre com dois cliques. Fluxo guiado em 6 etapas com aprovação a cada passo.",
   "author": {
     "name": "Tecnorav"
