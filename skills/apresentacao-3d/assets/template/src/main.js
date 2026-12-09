@@ -16,7 +16,8 @@ const ui = createUI();
 
 const hud = document.getElementById('hud');
 const counter = document.getElementById('counter');
-if (import.meta.env.DEV) hud.hidden = false;
+// Contador visível no dev e nas prévias (npm run previa); some no build final.
+if (import.meta.env.DEV || import.meta.env.MODE === 'previa') hud.hidden = false;
 
 const deck = createDeck({
   onChange: (i, last, name) => {

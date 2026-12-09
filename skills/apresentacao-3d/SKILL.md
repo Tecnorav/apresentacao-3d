@@ -24,7 +24,8 @@ Valem em todas as etapas. Antes de entregar qualquer passo, confira se nenhuma f
    anterior. Quem apresenta precisa controlar o ritmo, e um slide que anda sozinho
    atropela a fala. Movimento ambiente contínuo (partículas, rotação lenta, luz pulsando)
    pode existir, porque não muda o que está sendo dito. `PageDown`/`PageUp` também
-   navegam, porque é o que os passadores de slide enviam.
+   navegam, porque é o que os passadores de slide enviam. Em celular e tablet, tocar na
+   tela ou deslizar para a esquerda avança, e deslizar para a direita volta.
 2. **Design cinematográfico, zero clichês.** Nada de template genérico nem parágrafos
    longos. Use tipografia hierárquica, layouts limpos (glassmorphism, split screen,
    cartões escaneáveis), iluminação dramática e uma cena 3D contínua com movimentos de
@@ -37,13 +38,32 @@ Valem em todas as etapas. Antes de entregar qualquer passo, confira se nenhuma f
    e sem servidor. Essa regra pesa nas escolhas desde a Etapa 2: tudo o que não puder ser
    embutido fica de fora.
 
+## Onde você está rodando
+
+A skill precisa funcionar em qualquer dispositivo, então descubra o ambiente antes da
+Etapa 2 e siga o modo certo. As etapas, as regras e os portões são os mesmos nos dois.
+
+- **Modo local**: Claude Code num computador (aplicativo ou terminal), com pastas do
+  usuário e um navegador dele apontando para `localhost`. O projeto fica numa pasta do
+  usuário e os testes são pelo servidor local (`npm run dev`).
+- **Modo chat**: claude.ai no navegador, no aplicativo de desktop ou no celular, onde você
+  executa código num ambiente isolado e o usuário **não** alcança um `localhost`. Sinais:
+  não há pasta de projeto do usuário, as entregas vão para uma pasta de saída (como
+  `/mnt/user-data/outputs`) ou a pessoa diz que está no celular. Aqui cada teste é uma
+  **prévia**: o mesmo build de arquivo único da Etapa 6, entregue como arquivo para abrir e
+  tocar. Leia `references/modo-chat.md` antes da Etapa 2.
+
+Na dúvida, pergunte em uma frase se a pessoa está no computador com o Claude Code ou no
+chat do claude.ai / celular.
+
 ## Retomar ou começar
 
 Antes de qualquer coisa, descubra em que etapa o projeto está:
 
-- Há um `ROTEIRO.md` na pasta atual ou na pasta citada? Leia o bloco **Status** no topo.
-  Ele diz a etapa atual e os capítulos já aprovados. Retome dali, sem refazer etapas
-  aprovadas.
+- Há um `ROTEIRO.md` na pasta atual, na pasta citada ou entre os arquivos que o usuário
+  anexou? Leia o bloco **Status** no topo. Ele diz a etapa atual e os capítulos já
+  aprovados. Retome dali, sem refazer etapas aprovadas. No modo chat, o usuário retoma
+  anexando o `ROTEIRO.md` e o pacote do projeto (veja `references/modo-chat.md`).
 - Não há projeto: comece pela Etapa 1.
 
 Cada etapa termina com um **portão de aprovação**. Mostre o resultado, diga o que testar e
@@ -71,7 +91,8 @@ feito agora seria jogado fora.
 ### Etapa 2: Palco base e abertura
 
 1. Confirme a pasta do projeto. Se não for óbvia, pergunte. O padrão é uma pasta nova com
-   o nome do tema em kebab-case.
+   o nome do tema em kebab-case. No modo chat, use uma pasta de trabalho sua, como
+   `/tmp/apresentacao`.
 2. **Garanta o Node.js.** O usuário pode não saber o que é Node, então resolva sem exigir
    que ele instale nada à mão:
    - Procure primeiro no PATH (`node -v`) e depois em `~/.local/node/bin/node`, onde uma
@@ -84,6 +105,8 @@ feito agora seria jogado fora.
      instalar pelo nodejs.org e avisar.
    - Se o Node estiver em `~/.local/node`, ponha `~/.local/node/bin` no início do PATH de
      cada comando, e em `.claude/launch.json`, se criar um, use o caminho completo do `node`.
+   - No modo chat, o ambiente costuma já ter Node. Se não tiver, veja
+     `references/modo-chat.md`.
 3. Copie o template de `assets/template/` desta skill para a pasta do projeto e rode
    `npm install`. Leia `references/arquitetura.md` para entender o palco, o deck (a máquina
    de estados com timeline mestre) e o contrato de cada capítulo.
@@ -91,10 +114,12 @@ feito agora seria jogado fora.
 5. Adapte a paleta, as fontes e a cena 3D da abertura à estética do briefing. O template é
    ponto de partida, não o resultado: troque a forma, as cores e a luz para combinar com o
    tema.
-6. Rode `npm run dev` em segundo plano e verifique você mesmo, se tiver um navegador à
-   mão: sem erros no console, e avançar e voltar todos os passos retorna ao estado exato.
-7. Portão: passe ao usuário a URL do `localhost` e o que testar (clique, setas, espaço,
-   voltar).
+6. Teste você mesmo antes do usuário: sem erros, e avançar e voltar todos os passos
+   retorna ao estado exato.
+   - Modo local: `npm run dev` em segundo plano, e um navegador se você tiver um à mão.
+   - Modo chat: gere a prévia como em `references/modo-chat.md`.
+7. Portão: passe ao usuário o que abrir e o que testar (clique ou toque, setas, espaço,
+   voltar). Modo local: a URL do `localhost`. Modo chat: o arquivo de prévia.
 
 ### Etapa 3: Assets visuais (opcional)
 
@@ -115,15 +140,16 @@ Faça **um capítulo por vez**. Para cada um:
    corta.
 4. Verifique os passos do capítulo indo e voltando. Use o deep link `#N` para abrir direto
    no primeiro passo dele.
-5. Portão: dê ao usuário o link `localhost` com `#N` do capítulo e espere a aprovação.
-   Depois atualize o Status e passe ao próximo capítulo.
+5. Portão: entregue o teste e diga em que passo o capítulo começa (`#N`). Modo local: o
+   link `localhost` com `#N`. Modo chat: a prévia nova. Espere a aprovação, atualize o
+   Status e passe ao próximo capítulo.
 
 ### Etapa 5: Grand finale
 
 Crie uma conclusão visual épica que **retome a abertura**: o mesmo objeto, a mesma
 paleta, a câmera voltando ao ponto inicial ou revelando a cena inteira. Inclua um botão
 discreto de reiniciar, com `data-no-advance`, que chama `deck.goTo(0, { instant: true })`.
-Portão de aprovação.
+Portão de aprovação, com o mesmo tipo de teste das etapas anteriores.
 
 ### Etapa 6: Empacotamento universal
 
@@ -134,7 +160,8 @@ Siga `references/build-single-file.md`:
    qualquer referência externa que quebraria via `file://`.
 3. Abra `dist/index.html` via `file://` e percorra todos os passos, de preferência você
    mesmo num navegador. Confira o console.
-4. Entregue o caminho do arquivo e o tamanho dele. Explique que no Google Drive é preciso
+4. Entregue o arquivo e o tamanho dele. Modo local: o caminho na pasta do projeto. Modo
+   chat: o arquivo para baixar, com o nome final (veja `references/modo-chat.md`). Explique que no Google Drive é preciso
    **baixar** o arquivo e abrir localmente, porque o Drive não executa HTML na
    pré-visualização.
 
@@ -156,6 +183,7 @@ Siga `references/build-single-file.md`:
 | `references/arquitetura.md` | Etapas 2, 4 e 5: palco, deck, contrato de capítulo, armadilhas do GSAP |
 | `references/padroes-visuais.md` | Ao desenhar qualquer cena: tipografia, layouts, luz, câmera, anti-clichês |
 | `references/assets.md` | Etapa 3: integrar imagens, modelos e HDRs |
+| `references/modo-chat.md` | Modo chat (claude.ai, celular): prévias, retomada, limites |
 | `references/build-single-file.md` | Etapa 6, e na Etapa 2 ao escolher dependências |
 | `assets/template/` | Projeto inicial (Vite + Three + GSAP + single-file) para copiar na Etapa 2 |
 | `scripts/check-single-file.mjs` | Etapa 6: verifica se o bundle é realmente autossuficiente |

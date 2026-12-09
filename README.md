@@ -39,20 +39,29 @@ A skill conduz 6 etapas e **para em cada uma até você aprovar**:
 | Etapa | O que acontece |
 |---|---|
 | 1. Briefing e roteiro | Perguntas sobre tema, público e estética. Você cola o conteúdo bruto e recebe um roteiro em capítulos, slides capa e micro-cliques. Nenhum código ainda. |
-| 2. Palco e abertura | Projeto Vite + Three.js + GSAP, navegação manual e a abertura 3D. Você testa no `localhost`. |
-| 3. Assets (opcional) | Suas imagens em `public/` entram na cena e são embutidas no build. |
+| 2. Palco e abertura | Projeto Vite + Three.js + GSAP, navegação manual e a abertura 3D. Você testa no `localhost` (computador) ou numa prévia em arquivo (claude.ai e celular). |
+| 3. Assets (opcional) | Suas imagens (na pasta `public/` ou anexadas no chat) entram na cena e são embutidas no build. |
 | 4. Capítulo por capítulo | Um capítulo por vez, com tabela de fidelidade (nada do seu texto é omitido). |
 | 5. Grand finale | Conclusão conectada à abertura e um botão discreto de reiniciar. |
 | 6. Empacotamento | `dist/index.html` único, com imagens em Base64, verificado para rodar via `file://`. |
 
 O projeto guarda o progresso em `ROTEIRO.md`, então dá para retomar em outra sessão.
 
+### Onde funciona
+
+| Onde | Como testa cada etapa |
+|---|---|
+| Claude Code (Mac, Windows, Linux) | Servidor local (`localhost`) |
+| claude.ai no navegador, no app de desktop ou no celular | Prévia em arquivo único, entregue a cada etapa; o projeto é entregue junto para retomar em outra conversa |
+
+No claude.ai, a execução de código precisa estar ligada e com acesso aos gerenciadores de pacote (npm).
+
 ### Durante a apresentação
 
 | Ação | Teclas |
 |---|---|
-| Avançar | clique, `→`, `Espaço`, `PageDown` (passador de slides) |
-| Voltar | `←`, `PageUp` |
+| Avançar | clique ou toque, `→`, `Espaço`, `PageDown` (passador de slides), deslizar para a esquerda |
+| Voltar | `←`, `PageUp`, deslizar para a direita |
 | Início | `Home` |
 | Tela cheia | `F` |
 | Ir a um passo | `#N` no fim da URL |
@@ -64,7 +73,7 @@ Nada avança sozinho. Voltar restaura exatamente o passo anterior.
 
 ## Requisitos
 
-- Claude Code
+- Claude Code, ou claude.ai com execução de código ligada
 - Node.js 18+ (para as Etapas 2 a 6). Se não estiver instalado, a skill oferece baixar uma cópia portátil, sem instalar nada no sistema.
 
 ## Estrutura
@@ -81,6 +90,7 @@ skills/apresentacao-3d/
     padroes-visuais.md
     assets.md
     build-single-file.md
+    modo-chat.md               # claude.ai e celular: prévias e retomada
   assets/template/             # projeto inicial Vite + Three.js + GSAP + single-file
   scripts/check-single-file.mjs  # verifica se o bundle é autossuficiente
 ```
@@ -129,4 +139,6 @@ Ground rules: nothing advances on a timer (click, `→`, `Space` and `PageDown` 
 templates or walls of text, every piece of your content is kept, and the output is
 portable.
 
-Requirements: Claude Code and Node.js 18+ (if Node is missing, the skill offers to download a portable copy). License: MIT.
+It runs in Claude Code, where each stage is tested on localhost, and is designed for claude.ai on web, desktop or mobile, where each stage is tested through a single-file preview. Presentations support touch: tap or swipe left to advance, swipe right to go back.
+
+Requirements: Claude Code, or claude.ai with code execution on, and Node.js 18+ (if Node is missing, the skill offers to download a portable copy). License: MIT.

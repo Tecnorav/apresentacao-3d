@@ -20,7 +20,8 @@ export function createStage(canvas, { background = 0x05060a } = {}) {
   scene.background = new THREE.Color(background);
   scene.fog = new THREE.FogExp2(background, 0.045);
 
-  const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 200);
+  const BASE_FOV = 40; // campo de visão vertical em 16:9
+  const camera = new THREE.PerspectiveCamera(BASE_FOV, 16 / 9, 0.1, 200);
   camera.position.set(0, 0, 16);
   const cameraTarget = new THREE.Vector3(0, 0, 0);
 
@@ -42,6 +43,16 @@ export function createStage(canvas, { background = 0x05060a } = {}) {
     const h = window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // Telas mais estreitas que 16:9 (celular em pé, tablet): abre o campo de visão
+    // vertical para manter o mesmo enquadramento horizontal do 16:9. Assim a cena 3D
+    // continua alinhada com a camada HTML 1920×1080, em vez de crescer por cima do texto.
+    const base = THREE.MathUtils.degToRad(BASE_FOV);
+    camera.fov =
+      camera.aspect >= 16 / 9
+        ? BASE_FOV
+        : THREE.MathUtils.radToDeg(
+            2 * Math.atan((Math.tan(base / 2) * (16 / 9)) / camera.aspect),
+          );
     camera.updateProjectionMatrix();
     // Escala da camada HTML 1920×1080 (letterbox).
     const s = Math.min(w / 1920, h / 1080);

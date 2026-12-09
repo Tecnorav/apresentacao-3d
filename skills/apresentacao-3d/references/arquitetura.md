@@ -61,10 +61,13 @@ Comportamentos já embutidos:
 - Voltar anima mais rápido (×1.6) do que avançar.
 - Teclas: `→`, `Espaço` e `PageDown` avançam. `←` e `PageUp` voltam. `Home` volta ao
   início sem animação. `F` alterna a tela cheia. Teclas seguradas (repeat) são ignoradas.
-- O clique avança, exceto sobre elementos com `data-no-advance`, `button` ou `a`.
+- O clique ou toque avança, exceto sobre elementos com `data-no-advance`, `button` ou `a`.
+- Em telas de toque, deslizar para a esquerda avança e para a direita volta (50px de
+  deslize horizontal). Deslizes verticais são ignorados.
 - Deep link: `#12` abre direto na parada 12. A URL é atualizada a cada passo, então
   recarregar a página mantém a posição. É assim que o usuário testa um capítulo na Etapa 4.
-- O HUD (contador "7 / 31") só aparece em `npm run dev`.
+- O HUD (contador "7 / 31") aparece em `npm run dev` e em `npm run previa` (prévias do
+  modo chat). Some no build final.
 
 ## Contrato de um capítulo
 
@@ -101,7 +104,8 @@ construído uma vez, no carregamento. Nada é criado ou destruído durante a nav
    normal e é o que dá a continuidade. Só não deixe dois tweens do mesmo passo disputarem a
    mesma propriedade ao mesmo tempo.
 7. **Câmera**: anime `camera.position` e `stage.cameraTarget` (o loop faz o `lookAt`).
-   Não anime a rotação da câmera diretamente.
+   Não anime a rotação da câmera diretamente, nem `camera.fov`: o `stage.js` ajusta o campo
+   de visão em telas estreitas (celular em pé) para a cena continuar alinhada ao texto.
 
 ## Verificação antes de cada portão
 

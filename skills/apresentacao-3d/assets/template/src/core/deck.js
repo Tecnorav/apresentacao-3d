@@ -94,15 +94,36 @@ export function createDeck({ backSpeed = 1.6, onChange } = {}) {
     }
   }
 
+  // Clique ou toque avança. Deslizar para a esquerda avança, para a direita volta
+  // (celular e tablet, onde não há setas).
+  const SWIPE = 50; // px mínimos na horizontal para contar como deslize
+  let down = null;
+
+  function onPointerDown(e) {
+    if (e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY };
+  }
+
   function onPointer(e) {
     if (e.button !== 0) return;
+    const start = down;
+    down = null;
     if (e.target.closest('[data-no-advance], button, a, input, textarea, select')) return;
+    const dx = start ? e.clientX - start.x : 0;
+    const dy = start ? e.clientY - start.y : 0;
+    if (Math.abs(dx) >= SWIPE && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) next();
+      else prev();
+      return;
+    }
+    if (Math.abs(dy) >= SWIPE) return; // deslize vertical: ignora
     next();
   }
 
   /** Liga a navegação. Chame depois de registrar todos os capítulos e carregar assets. */
   function ready() {
     window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointerup', onPointer);
     const fromHash = parseInt(location.hash.slice(1), 10);
     if (Number.isFinite(fromHash) && fromHash > 0) goTo(fromHash, { instant: true });
